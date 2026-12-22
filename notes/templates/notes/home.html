@@ -1,0 +1,5 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Django notes</title><link rel="stylesheet" href="{% static 'notes/style.css' %}"></head>
+<body><h1>Django notes</h1><p>Database: {{ database }}</p>
+<form method="post">{% csrf_token %}<input name="body" required maxlength="200"><button>Add</button></form>
+<ul>{% for note in notes %}<li>{{ note.body }}{% if note.done_at %} (done){% endif %}</li>{% endfor %}</ul></body></html>
